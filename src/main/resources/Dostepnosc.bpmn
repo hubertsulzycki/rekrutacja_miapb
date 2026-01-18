@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1fhg2bg" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.43.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="Dostepnosc" name="Dostepnosc" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_18xsanu</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_0e5b0mg" name="Złożenie dostępności">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="zlozenie-dostepnosc" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_18xsanu</bpmn:incoming>
+      <bpmn:outgoing>Flow_12sf760</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="dostepnosc-deadline" attachedToRef="Activity_0e5b0mg">
+      <bpmn:outgoing>Flow_12p5ivc</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_1btyrir">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT2M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="Event_16708kg">
+      <bpmn:incoming>Flow_1yyrkk6</bpmn:incoming>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_183mieb" errorRef="Error_0cl9yeq" />
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_0h3n350" name="Czy kwota poprawna" default="Flow_0m7yo06">
+      <bpmn:incoming>Flow_12sf760</bpmn:incoming>
+      <bpmn:outgoing>Flow_0m7yo06</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1yyrkk6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:scriptTask id="Activity_12sdkmz" name="Brak odpowiedzi - odrzucenie">
+      <bpmn:extensionElements>
+        <zeebe:script expression="={&#10;  rozpatrzenie:&#34;Przykro mi. Z uwagi na brak odpowiedzi jesteśmy zmuszeni wycofać naszą ofertę&#34;&#10;}" resultVariable="dostepnosc" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_12p5ivc</bpmn:incoming>
+      <bpmn:outgoing>Flow_1v6vxdc</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:businessRuleTask id="Activity_1lax9lt" name="Ocena dostępności">
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="ocena-dostepnosci" resultVariable="wynikDostepnosci" />
+        <zeebe:ioMapping>
+          <zeebe:output source="={&#10;  rozpatrzenie: wynikDostepnosci&#10;}" target="dostepnosc" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0m7yo06</bpmn:incoming>
+      <bpmn:outgoing>Flow_0dl32dp</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_1yyrkk6" name="Nie" sourceRef="Gateway_0h3n350" targetRef="Event_16708kg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=dostepnosc.termin &lt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0m7yo06" sourceRef="Gateway_0h3n350" targetRef="Activity_1lax9lt" />
+    <bpmn:endEvent id="Event_19ff8vd">
+      <bpmn:incoming>Flow_0dl32dp</bpmn:incoming>
+      <bpmn:incoming>Flow_1v6vxdc</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0dl32dp" sourceRef="Activity_1lax9lt" targetRef="Event_19ff8vd" />
+    <bpmn:sequenceFlow id="Flow_1v6vxdc" sourceRef="Activity_12sdkmz" targetRef="Event_19ff8vd" />
+    <bpmn:sequenceFlow id="Flow_12sf760" sourceRef="Activity_0e5b0mg" targetRef="Gateway_0h3n350" />
+    <bpmn:sequenceFlow id="Flow_12p5ivc" sourceRef="dostepnosc-deadline" targetRef="Activity_12sdkmz" />
+    <bpmn:sequenceFlow id="Flow_18xsanu" sourceRef="StartEvent_1" targetRef="Activity_0e5b0mg" />
+  </bpmn:process>
+  <bpmn:error id="Error_1ybsgcq" name="TerminError" errorCode="TerminErrorCode" />
+  <bpmn:error id="Error_0cl9yeq" name="TerminError" errorCode="TerminErrorCode" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Dostepnosc">
+      <bpmndi:BPMNShape id="Gateway_0h3n350_di" bpmnElement="Gateway_0h3n350" isMarkerVisible="true">
+        <dc:Bounds x="475" y="135" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="475" y="192" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0pdrw5u_di" bpmnElement="Activity_12sdkmz">
+        <dc:Bounds x="580" y="240" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10l0gr8_di" bpmnElement="Activity_1lax9lt">
+        <dc:Bounds x="580" y="120" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_19l6sk7_di" bpmnElement="Event_16708kg">
+        <dc:Bounds x="482" y="72" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0538qba_di" bpmnElement="Activity_0e5b0mg">
+        <dc:Bounds x="310" y="120" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_19ff8vd_di" bpmnElement="Event_19ff8vd">
+        <dc:Bounds x="722" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0xitzov_di" bpmnElement="dostepnosc-deadline">
+        <dc:Bounds x="342" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_12sf760_di" bpmnElement="Flow_12sf760">
+        <di:waypoint x="410" y="160" />
+        <di:waypoint x="475" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0m7yo06_di" bpmnElement="Flow_0m7yo06">
+        <di:waypoint x="525" y="160" />
+        <di:waypoint x="580" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1yyrkk6_di" bpmnElement="Flow_1yyrkk6">
+        <di:waypoint x="500" y="135" />
+        <di:waypoint x="500" y="108" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="476" y="132" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12p5ivc_di" bpmnElement="Flow_12p5ivc">
+        <di:waypoint x="360" y="218" />
+        <di:waypoint x="360" y="280" />
+        <di:waypoint x="580" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1v6vxdc_di" bpmnElement="Flow_1v6vxdc">
+        <di:waypoint x="680" y="280" />
+        <di:waypoint x="701" y="280" />
+        <di:waypoint x="701" y="220" />
+        <di:waypoint x="722" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dl32dp_di" bpmnElement="Flow_0dl32dp">
+        <di:waypoint x="680" y="160" />
+        <di:waypoint x="701" y="160" />
+        <di:waypoint x="701" y="220" />
+        <di:waypoint x="722" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18xsanu_di" bpmnElement="Flow_18xsanu">
+        <di:waypoint x="188" y="160" />
+        <di:waypoint x="310" y="160" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

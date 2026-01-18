@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="tabela-decyzyjna-2" name="Tabela decyzyjna" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.43.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <decision id="ocena-dostepnosci" name="Ocena dostępności">
+    <decisionTable id="DecisionTable_0k4r3qq">
+      <input id="Input_1" label="Dostępność">
+        <inputExpression id="InputExpression_1" typeRef="number">
+          <text>dostepnosc.termin</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Rozpatrzenie" name="dostepnosc.rozpatrzenie" typeRef="string" />
+      <rule id="DecisionRule_0dlzvys">
+        <inputEntry id="UnaryTests_1s7yonv">
+          <text>&gt;= 14</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_00qe5hw">
+          <text>"Przykro mi. Z uwagi na długi zbyt długi czas oczekiwania, jesteśmy zmuszeni wycofać naszą ofertę"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0v7sc9e">
+        <inputEntry id="UnaryTests_1lznq6c">
+          <text>&lt;14</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0d57ow2">
+          <text>"Gratulujemy i do zobaczenia w biurze"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_06gxrao_di" dmnElementRef="ocena-dostepnosci">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

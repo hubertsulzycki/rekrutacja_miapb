@@ -1,0 +1,42 @@
+{
+  "components": [
+    {
+      "label": "",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0hz6y4a",
+        "columns": null
+      },
+      "id": "Field_0aoa81c",
+      "key": "textfield_vlmom",
+      "defaultValue": "Podano błędny termin, spróbuj jeszcze raz.",
+      "readonly": true,
+      "conditional": {
+        "hide": "=blad = false"
+      }
+    },
+    {
+      "label": "Za ile dni możesz zacząć pracę?",
+      "type": "number",
+      "layout": {
+        "row": "Row_1a3kfbf",
+        "columns": null
+      },
+      "id": "Field_04dvsyk",
+      "key": "dostepnosc.termin",
+      "properties": {},
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "zlozenie-dostepnosc",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.43.1"
+  },
+  "schemaVersion": 19
+}

@@ -1,0 +1,27 @@
+{
+  "components": [
+    {
+      "label": "Rozpatrzenie rekrutacji",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_02oqbhl",
+        "columns": null
+      },
+      "id": "Field_1bcf48e",
+      "key": "dostepnosc.rozpatrzenie",
+      "validate": {
+        "required": false
+      },
+      "readonly": true
+    }
+  ],
+  "type": "default",
+  "id": "odbior-dostepnosc",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.43.1"
+  },
+  "schemaVersion": 19
+}

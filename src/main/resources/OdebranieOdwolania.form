@@ -1,0 +1,149 @@
+{
+  "components": [
+    {
+      "label": "Imię",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_06lz3ur",
+        "columns": null
+      },
+      "id": "Field_0zh85pc",
+      "key": "podanie.imie",
+      "validate": {
+        "required": true
+      },
+      "readonly": true
+    },
+    {
+      "label": "Nazwisko",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1po7sts",
+        "columns": null
+      },
+      "id": "Field_0f39jjy",
+      "key": "podanie.nazwisko",
+      "validate": {
+        "required": true
+      },
+      "readonly": true
+    },
+    {
+      "label": "Oczekiwane wynagrodznie",
+      "type": "number",
+      "layout": {
+        "row": "Row_1gdzpu6",
+        "columns": null
+      },
+      "id": "Field_09xjlzq",
+      "key": "podanie.wynagrodzenie",
+      "validate": {
+        "required": true,
+        "min": 0,
+        "max": "15000"
+      },
+      "decimalDigits": 0,
+      "increment": "100",
+      "readonly": true
+    },
+    {
+      "label": "Lata doświadczenia",
+      "type": "number",
+      "layout": {
+        "row": "Row_1oa9hbq",
+        "columns": null
+      },
+      "id": "Field_14lb96n",
+      "key": "podanie.staz",
+      "validate": {
+        "required": true,
+        "min": "0"
+      },
+      "decimalDigits": 1,
+      "increment": "0.5",
+      "readonly": true
+    },
+    {
+      "label": "Posiadane umiejętności",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_079v5bq",
+        "columns": null
+      },
+      "id": "Field_0ffeszs",
+      "key": "podanie.umiejetnosci",
+      "validate": {
+        "required": true
+      },
+      "readonly": true
+    },
+    {
+      "label": "Czy chcesz się odwołać",
+      "type": "radio",
+      "layout": {
+        "row": "Row_0jz9j15",
+        "columns": null
+      },
+      "id": "Field_1axqz03",
+      "key": "odwolanie.czyOdwolanie",
+      "valuesExpression": "=[\n {\n  \"label\": \"Tak\",\n  \"value\": true,\n  \"default\": true\n },\n {\n  \"label\": \"Nie\",\n  \"value\": false\n }\n]",
+      "validate": {
+        "required": true
+      },
+      "readonly": true,
+      "properties": {}
+    },
+    {
+      "label": "Dlaczego mamy cię zatrudnić?",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1sxspmt",
+        "columns": null
+      },
+      "id": "Field_1n4rpmm",
+      "key": "odwolanie.uzasadnienie",
+      "validate": {
+        "required": true
+      },
+      "readonly": true
+    },
+    {
+      "label": "Odwołanie rozpatrzone pozytywnie?",
+      "type": "radio",
+      "layout": {
+        "row": "Row_13slhc2",
+        "columns": null
+      },
+      "id": "Field_0ssbdxp",
+      "key": "decyzja.czyPozytywna",
+      "readonly": "=not(analiza)",
+      "valuesExpression": "=[\n {\n  \"label\": \"Tak\",\n  \"value\": true\n },\n {\n  \"label\": \"Nie\",\n  \"value\": false\n }\n]",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Uzasadnienie decyzji",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_19bo9vk",
+        "columns": null
+      },
+      "id": "Field_1dav1cs",
+      "key": "decyzja.powod",
+      "readonly": "=not(analiza)",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default",
+  "id": "odbior-odwolania",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.43.1"
+  },
+  "schemaVersion": 19
+}

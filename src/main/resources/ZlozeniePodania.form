@@ -1,0 +1,90 @@
+{
+  "components": [
+    {
+      "label": "Imię",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_06lz3ur",
+        "columns": null
+      },
+      "id": "Field_0zh85pc",
+      "key": "podanie.imie",
+      "validate": {
+        "required": true
+      },
+      "defaultValue": "\"Robert\""
+    },
+    {
+      "label": "Nazwisko",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1po7sts",
+        "columns": null
+      },
+      "id": "Field_0f39jjy",
+      "key": "podanie.nazwisko",
+      "validate": {
+        "required": true
+      },
+      "defaultValue": "\"Nowak\""
+    },
+    {
+      "label": "Oczekiwane wynagrodznie",
+      "type": "number",
+      "layout": {
+        "row": "Row_1gdzpu6",
+        "columns": null
+      },
+      "id": "Field_09xjlzq",
+      "key": "podanie.wynagrodzenie",
+      "validate": {
+        "required": true,
+        "min": 0,
+        "max": "15000"
+      },
+      "decimalDigits": 0,
+      "increment": "100",
+      "defaultValue": 8500
+    },
+    {
+      "label": "Lata doświadczenia",
+      "type": "number",
+      "layout": {
+        "row": "Row_1oa9hbq",
+        "columns": null
+      },
+      "id": "Field_14lb96n",
+      "key": "podanie.staz",
+      "validate": {
+        "required": true,
+        "min": "0"
+      },
+      "decimalDigits": 1,
+      "increment": "0.5",
+      "defaultValue": 4
+    },
+    {
+      "label": "Posiadane umiejętności",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1mrd2sl",
+        "columns": null
+      },
+      "id": "Field_1715gp5",
+      "key": "podanie.umiejetnosci",
+      "validate": {
+        "required": true
+      },
+      "defaultValue": "Brak"
+    }
+  ],
+  "type": "default",
+  "id": "zlozenie-podania",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.43.1"
+  },
+  "schemaVersion": 19
+}

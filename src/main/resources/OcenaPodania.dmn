@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="tabela-decyzyjna" name="Tabela decyzyjna" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.43.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <decision id="ocena-podania" name="Ocena podania">
+    <decisionTable id="DecisionTable_1fkket1" hitPolicy="FIRST">
+      <input id="Input_1" label="Wynagrodzenie">
+        <inputExpression id="InputExpression_1" typeRef="number">
+          <text>podanie.wynagrodzenie</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0ka6u84" label="Doświadczenie">
+        <inputExpression id="LiteralExpression_0k15i41" typeRef="number">
+          <text>podanie.staz</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Czy pozytywna" name="czyPozytywna" typeRef="boolean" />
+      <output id="OutputClause_0ndu5ab" label="Uzasadnienie" name="uzasadnienie" typeRef="string" />
+      <rule id="DecisionRule_0x40alq">
+        <inputEntry id="UnaryTests_01c41ue">
+          <text>&gt; 10000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vltijv">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0j2ojnv">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kqyem4">
+          <text>"Nie jesteśmy w stanie zaoferować tak dużego wynagrodzenia"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1iiz88k">
+        <inputEntry id="UnaryTests_1p7jz3q">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0mabufg">
+          <text>&lt; 2</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1gevsyk">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0xblfc8">
+          <text>"Prezentowane doświadczenie nie jest wystarczające do pracy na tym stanowisku"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1a28n6o">
+        <inputEntry id="UnaryTests_030nvv9">
+          <text>&gt; 8000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1w6jidw">
+          <text>&lt;= 3</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1mnyomm">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e6wf5a">
+          <text>""</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1rmqur3">
+        <inputEntry id="UnaryTests_02dc70p">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vqugm8">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1s1ys99">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ykd4hb">
+          <text>"Gratuluję, jesteśmi zainteresowanie podjęcia współpracy."</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_1y58ybx_di" dmnElementRef="ocena-podania">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
